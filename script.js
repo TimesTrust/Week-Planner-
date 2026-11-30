@@ -40,6 +40,28 @@ function boot() {
   renderCalendarView();
   updateViewState("week");
   wireEvents();
+  syncToday();
+  setInterval(syncToday, 30 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) syncToday();
+  });
+}
+
+// Keeps the calendar icon (and the highlighted "today") in step with the device clock,
+// including when the page is left open past midnight.
+function syncToday() {
+  const now = startOfDay(new Date());
+  const iconDay = document.getElementById("calendarIconDay");
+  if (iconDay) iconDay.textContent = String(now.getDate());
+  document.querySelectorAll(".week-icon-days rect").forEach((col) => {
+    col.classList.toggle("is-today", Number(col.dataset.weekday) === now.getDay());
+  });
+
+  if (!isSameDate(now, state.today)) {
+    state.today = now;
+    rerenderBothViews();
+    updateSubtitle();
+  }
 }
 
 function wireEvents() {
