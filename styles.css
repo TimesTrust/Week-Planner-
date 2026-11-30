@@ -551,7 +551,27 @@ h1 {
 }
 
 .taskbar-icon {
-  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.taskbar-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.cal-icon-header {
+  fill: var(--accent);
+  opacity: 0.85;
+}
+
+.cal-icon-day {
+  font-family: inherit;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .nav-btn {
@@ -731,4 +751,13 @@ h1 {
     min-height: 42px;
     font-size: 0.86rem;
   }
+}
+
+.week-icon-days rect {
+  fill: transparent;
+}
+
+.week-icon-days rect.is-today {
+  fill: var(--accent);
+  opacity: 0.85;
 }
